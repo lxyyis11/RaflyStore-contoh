@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fly Store | Thrift pilihan, siap dipakai lagi</title>
+<meta name="description" content="Pakaian preloved pilihan, satu barang satu cerita. Pesan langsung lewat WhatsApp.">
+<meta property="og:title" content="Fly Store | Thrift pilihan">
+<meta property="og:description" content="Pakaian preloved pilihan. Pesan lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1eee4;--ink:#151a17;--green:#234a3b;--tag:#e9dc8f;--red:#b3362b;--line:#d6d1c0;--muted:#5d645f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.bagbtn{background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:9px 16px;font:600 .9rem Figtree;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 48px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+.hero p{margin:18px 0 26px;font-size:1.1rem;color:var(--muted);max-width:44ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-family:Figtree;font-size:1rem}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{background:transparent}
+.photo{aspect-ratio:4/5;border-radius:6px;background:var(--green) center/cover;transform:rotate(1.5deg);box-shadow:0 0 0 8px #fff}
+section{padding:48px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:7px 15px;font:500 .9rem Figtree;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+select{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:7px 12px;font:500 .9rem Figtree}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{position:relative;background:#fff;border-radius:4px;padding:12px 12px 16px;box-shadow:0 1px 0 var(--line)}
+.card::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);z-index:2}
+.img{aspect-ratio:3/4;border-radius:2px;background:var(--c) center/cover;display:flex;align-items:flex-end;padding:10px;color:rgba(255,255,255,.85);font:700 1.1rem "Bricolage Grotesque";position:relative;overflow:hidden}
+.sold .img::after{content:"TERJUAL";position:absolute;inset:0;background:rgba(241,238,228,.7);display:grid;place-items:center;color:var(--red);font:800 1.5rem "Bricolage Grotesque";letter-spacing:.08em}
+.card h3{font-size:1.1rem;margin:12px 0 4px}
+.meta{font-size:.88rem;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{background:var(--tag);padding:4px 10px;border-radius:3px;font-weight:700}
+.add{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:6px 14px;font:600 .88rem Figtree;cursor:pointer}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.add.in{background:var(--green);border-color:var(--green);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:14px;counter-increment:s}
+.step::before{content:counter(s);font:800 2rem "Bricolage Grotesque"}
+.step h3{font-size:1.2rem;margin:4px 0 6px}
+.step p{color:var(--muted)}
+.band{background:var(--green);color:#fff}
+.band .step{border-color:#fff}.band .step p{color:#d7e4dc}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--muted);max-width:65ch}
+footer{background:var(--ink);color:var(--paper);padding:36px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{margin-right:16px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;background:#25a244;color:#fff;border-radius:99px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.shade.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:20px}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dh h2{font-size:1.6rem}
+.x{border:0;background:transparent;font-size:1.8rem;cursor:pointer;line-height:1}
+.items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it button{border:0;background:none;color:var(--red);font:600 .85rem Figtree;cursor:pointer}
+.empty{color:var(--muted);padding:20px 0}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:14px 0}
+.note{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.photo{order:-1;aspect-ratio:16/10;transform:none}.steps{grid-template-columns:1fr}nav a.hide{display:none}}
+
+/* ===== Fly Store: PREMIUM MICRO-INTERACTIONS ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-smooth:cubic-bezier(.2,.75,.25,1)}
+html{scroll-padding-top:76px}
+header{transition:box-shadow .35s ease,background .35s ease}
+header.scrolled{box-shadow:0 8px 28px rgba(21,26,23,.08);background:rgba(241,238,228,.94);backdrop-filter:blur(12px)}
+.logo{transition:letter-spacing .3s ease,color .3s ease}
+.logo:hover{letter-spacing:.025em;color:var(--green)}
+nav a{position:relative;transition:color .25s ease}
+nav a:not(.hide)::after,nav a.hide::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--green);transition:right .3s var(--ease-out)}
+nav a:hover::after{right:0}
+.bagbtn,.btn,.chip,.add,.fab{transition:transform .25s var(--ease-out),box-shadow .25s ease,background .25s ease,color .25s ease}
+.bagbtn:hover,.btn:hover,.chip:hover,.add:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(21,26,23,.13)}
+.bagbtn:active,.btn:active,.chip:active,.add:active{transform:translateY(0) scale(.97)}
+.hero>div:first-child{animation:heroTextIn .85s var(--ease-out) both}
+.hero h1{animation:headlineIn 1s .08s var(--ease-out) both}
+.hero p,.hero .btns{animation:heroTextIn .8s .2s var(--ease-out) both}
+.photo{animation:photoIn 1s .12s var(--ease-out) both,photoFloat 6s 1.2s ease-in-out infinite;transition:box-shadow .35s ease}
+.photo:hover{box-shadow:0 0 0 8px #fff,0 22px 48px rgba(21,26,23,.17)}
+@keyframes heroTextIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes headlineIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes photoIn{from{opacity:0;transform:translateY(28px) rotate(4deg) scale(.96)}to{opacity:1;transform:translateY(0) rotate(1.5deg) scale(1)}}
+@keyframes photoFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.card{transition:transform .4s var(--ease-out),box-shadow .4s ease;transform:translateY(0);will-change:transform}
+.card:hover{transform:translateY(-8px) rotate(-.35deg);box-shadow:0 18px 34px rgba(21,26,23,.12)}
+.img{transition:transform .65s var(--ease-out),filter .45s ease}
+.card:hover .img{transform:scale(1.035);filter:saturate(1.08)}
+.card .price{transition:transform .3s var(--ease-out),background .3s ease}
+.card:hover .price{transform:translateY(-2px);background:#f0df83}
+.card.is-entering{animation:cardEnter .65s var(--ease-out) both}
+@keyframes cardEnter{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chip{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s var(--ease-out)}
+.chip[aria-pressed=true]{box-shadow:0 4px 12px rgba(21,26,23,.12)}
+select{transition:box-shadow .25s ease,border-color .25s ease}
+select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(35,74,59,.12)}
+.step{transition:transform .35s var(--ease-out)}
+.step:hover{transform:translateY(-5px)}
+details{transition:padding .25s ease}
+details[open]{padding-bottom:20px}
+summary{transition:color .2s ease}
+summary:hover{color:var(--green)}
+.fab{animation:fabIn .7s .8s var(--ease-out) both;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.fab:hover{transform:translateY(-5px);box-shadow:0 13px 28px rgba(0,0,0,.25)}
+@keyframes fabIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.drawer{transition:transform .42s var(--ease-out);box-shadow:-18px 0 50px rgba(0,0,0,.12)}
+.shade{opacity:0;transition:opacity .35s ease;pointer-events:none}
+.shade.open{opacity:1;pointer-events:auto}
+.toast{opacity:0;transform:translate(-50%,16px) scale(.96);transition:opacity .25s ease,transform .35s var(--ease-out)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.add.in{animation:addPop .35s var(--ease-out)}
+@keyframes addPop{50%{transform:scale(1.09)}}
+#count.bump{animation:countBump .35s var(--ease-out)}
+@keyframes countBump{50%{display:inline-block;transform:scale(1.4);color:var(--tag)}}
+@media(max-width:760px){
+ .photo{animation:photoIn .8s var(--ease-out) both}
+ .card:hover{transform:translateY(-4px)}
+ .fab{right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+
+#catSel{display:none}
+/* ===== TAMPILAN HP / LAYAR KECIL (desktop tidak terpengaruh) ===== */
+@media(max-width:760px){
+ html{scroll-padding-top:104px}
+ .wrap{padding:0 16px}
+
+ /* Header: menu tetap tampil, di baris kedua */
+ .bar{flex-wrap:wrap;height:auto;row-gap:2px;padding-top:10px}
+ .bagbtn{order:2}
+ .bar::after{content:"";order:2;width:100%}
+ nav{display:contents}
+ nav a.hide{display:block;order:3;flex:1;text-align:center;padding:10px 0;font-size:.9rem}
+ nav a.hide::after{display:none}
+ .logo{font-size:1.2rem}
+ .bagbtn{min-height:40px}
+
+ /* Bagian pembuka */
+ .hero{gap:26px;padding:20px 16px 36px;text-align:center}
+ .photo,.photo:hover{aspect-ratio:4/3;box-shadow:0 0 0 5px #fff;animation:heroTextIn .8s var(--ease-out) both;transform:none}
+ .hero h1{font-size:clamp(2rem,9.4vw,3rem);text-wrap:balance}
+ .hero p{margin:12px auto 20px;font-size:1rem}
+ .btns{flex-direction:column;gap:10px}
+ .btn{text-align:center;padding:13px 18px}
+
+ /* Koleksi: 2 kolom */
+ section{padding:36px 0}
+ .head{margin-bottom:20px}
+ .head h2{font-size:1.7rem}
+ .tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .chip{display:none}
+ .tools select,#catSel{display:block;width:100%;min-width:0;min-height:44px;font-size:16px;color:var(--ink)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+ .card{display:flex;flex-direction:column;padding:7px 7px 9px}
+ .img{font-size:.9rem;padding:8px}
+ .sold .img::after{font-size:1.05rem}
+ .card h3{font-size:.95rem;line-height:1.2;margin:9px 0 3px}
+ .meta{font-size:.78rem;line-height:1.4}
+ .row{flex-direction:column;align-items:stretch;gap:8px;margin-top:auto;padding-top:9px}
+ .price{align-self:flex-start;font-size:.92rem}
+ .add{width:100%;min-height:40px;padding:6px 4px}
+
+ /* Cara pesan: nomor di samping teks */
+ .steps{gap:18px}
+ .step{display:grid;grid-template-columns:36px 1fr;column-gap:8px}
+ .step::before{grid-row:span 2;line-height:1}
+ .step h3{margin:0 0 4px;font-size:1.1rem}
+ .step p{font-size:.95rem}
+
+ details{padding:0;font-size:.95rem}
+ details[open]{padding-bottom:14px}
+ summary{padding:16px 0}
+ details p{margin-top:0}
+
+ footer{padding:32px 0 calc(96px + env(safe-area-inset-bottom));text-align:center}
+ footer .wrap{flex-direction:column;gap:14px}
+ footer a{display:inline-block;margin:0 10px;padding:10px 0}
+
+ /* Tombol WhatsApp bulat agar tidak menutupi isi */
+ .fab{width:54px;height:54px;padding:0;font-size:0;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .fab::after{content:"";position:absolute;inset:14px;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+ .drawer{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+ .x,.it button{min-width:44px;min-height:44px}
+ .drawer .btn{flex:none}
+ .toast{white-space:nowrap;bottom:84px}
+ .drawer.open~.toast{bottom:190px}
+}
+/* Layar sentuh: matikan efek melayang yang suka "nyangkut" */
+@media(max-width:760px) and (hover:none){
+ .card:hover,.step:hover,.bagbtn:hover,.btn:hover,.chip:hover,.add:not(:disabled):hover,.fab:hover{transform:none}
+ .card:hover .img,.card:hover .price{transform:none}
+}
+@media(max-width:340px){.grid{gap:18px 8px}.meta{font-size:.72rem}.hero h1{font-size:1.8rem}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#">Fly Store</a>
+  <nav><a class="hide" href="#koleksi">Koleksi</a><a class="hide" href="#cara">Cara pesan</a><a class="hide" href="#faq">Tanya jawab</a>
+  <button class="bagbtn" id="openBag" aria-label="Buka keranjang">Keranjang (<span id="count">0</span>)</button></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Baju bekas pilihan, siap dipakai lagi.</h1>
+    <p>Setiap barang dipilih satu per satu, dicek kondisinya, dan hanya ada satu. Kalau sudah laku, tidak ada stok lagi.</p>
+    <div class="btns"><a class="btn primary" href="#koleksi">Lihat koleksi</a><a class="btn ghost" id="waTop" href="#">Tanya lewat WhatsApp</a></div>
+  </div>
+  <div class="photo" role="img" aria-label="Rak pakaian thrift" style="background-image:url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=80')"></div>
+</div>
+
+<section id="koleksi" style="padding-top:16px"><div class="wrap">
+  <div class="head"><h2>Koleksi terbaru</h2>
+    <div class="tools" id="tools"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="cara"><div class="wrap">
+  <div class="head"><h2>Cara pesan</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Pilih barang</h3><p>Tekan "Tambah" pada barang yang kamu mau. Boleh lebih dari satu.</p></div>
+    <div class="step"><h3>Kirim lewat WhatsApp</h3><p>Buka keranjang, lalu tekan "Pesan via WhatsApp". Daftar pesananmu terisi otomatis.</p></div>
+    <div class="step"><h3>Bayar dan terima</h3><p>Kami konfirmasi stok dan ongkir. Setelah bayar, barang dikirim.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px">
+  <div class="head"><h2>Tanya jawab</h2></div>
+  <details><summary>Apakah barangnya bersih dan layak pakai?</summary><p>Ya. Semua barang dicek dan dicuci sebelum dijual. Kekurangan yang ada, seperti noda kecil atau jahitan, kami tulis dan foto.</p></details>
+  <details><summary>Kalau ukurannya tidak pas?</summary><p>Tanyakan ukuran asli (lebar dada dan panjang) lewat WhatsApp sebelum membeli. Karena barang hanya satu, kami tidak menerima tukar ukuran.</p></details>
+  <details><summary>Bagaimana cara bayar dan ongkirnya?</summary><p>Ongkir dihitung setelah kamu kirim alamat lewat WhatsApp. Pembayaran lewat transfer bank atau e-wallet.</p></details>
+  <details><summary>Kenapa barang yang saya mau sudah terjual?</summary><p>Setiap barang hanya ada satu. Ikuti Instagram kami supaya tahu saat koleksi baru masuk.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>Fly Store</strong><br><span style="color:#aab3ad">Thrift pilihan, satu barang satu cerita.</span></div>
+  <div><a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+  <div class="dh"><h2>Keranjang</h2><button class="x" id="closeBag" aria-label="Tutup">&times;</button></div>
+  <div class="items" id="items"></div>
+  <div class="total"><span>Subtotal</span><span id="sub">Rp0</span></div>
+  <p class="note">Ongkir dihitung dan dikonfirmasi lewat WhatsApp.</p>
+  <button class="btn primary" id="checkout">Pesan via WhatsApp</button>
+</aside>
+<div class="toast" id="toast">Masuk keranjang</div>
+
+<script>
+/* ====== EDIT BAGIAN INI SAJA ====== */
+var CONFIG = {
+  name: "Fly Store",
+  wa: "6281234567890",                       /* nomor WA, awali 62 tanpa + atau 0 */
+  ig: "https://instagram.com/akunmu"         /* link Instagram toko */
+};
+/* img: isi dengan nama file foto, misal "foto/jaket.jpg". sold: true jika sudah terjual */
+var PRODUCTS = [
+  {id:1,name:"Kaos band vintage",cat:"Atasan",price:85000,size:"L",cond:"Sangat baik",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&h=800&q=80",c:"#7a6a58"},
+  {id:2,name:"Kemeja flanel kotak",cat:"Atasan",price:95000,size:"M",cond:"Baik",img:"https://images.unsplash.com/photo-1517384444713-ec340d75746d?auto=format&fit=crop&w=600&h=800&q=80",c:"#8c3b30"},
+  {id:3,name:"Jaket denim washed",cat:"Jaket",price:185000,size:"L",cond:"Sangat baik",img:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=600&h=800&q=80",c:"#3d5a73"},
+  {id:4,name:"Hoodie crewneck abu",cat:"Jaket",price:120000,size:"XL",cond:"Baik",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&h=800&q=80",c:"#6b6f70",sold:true},
+  {id:5,name:"Celana cargo olive",cat:"Bawahan",price:135000,size:"32",cond:"Sangat baik",img:"https://images.unsplash.com/40/OSASuBX1SGu4kb3ozvne_IMG_1088.jpg?auto=format&fit=crop&w=600&h=800&q=80",c:"#5b6340"},
+  {id:6,name:"Jeans straight cut",cat:"Bawahan",price:145000,size:"30",cond:"Baik",img:"https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?auto=format&fit=crop&w=600&h=800&q=80",c:"#2f4660"},
+  {id:7,name:"Topi baseball",cat:"Aksesori",price:55000,size:"All size",cond:"Baik",img:"https://images.unsplash.com/photo-1691256676359-20e5c6d4bc92?auto=format&fit=crop&w=600&h=800&q=80",c:"#233b32"},
+  {id:8,name:"Tote bag kanvas",cat:"Aksesori",price:45000,size:"-",cond:"Sangat baik",img:"https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&h=800&q=80",c:"#a68a64"}
+];
+/* ====== SELESAI ====== */
+
+var cart=[], cat="Semua", sort="baru";
+var $=function(i){return document.getElementById(i)};
+var rp=function(n){return "Rp"+n.toLocaleString("id-ID")};
+var waBase="https://wa.me/"+CONFIG.wa;
+
+// Motion helpers: reveal sections and animate newly rendered product cards.
+var motionObserver = null;
+function setupMotion(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.querySelectorAll("section,.head,.steps,.card").forEach(function(el){el.classList.add("is-visible")});
+    return;
+  }
+  if("IntersectionObserver" in window){
+    if(motionObserver) motionObserver.disconnect();
+    motionObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");motionObserver.unobserve(entry.target)}
+      });
+    },{threshold:0,rootMargin:"0px 0px -35px 0px"});
+    document.querySelectorAll("section,.head,.steps").forEach(function(el){
+      if(!el.classList.contains("reveal"))el.classList.add("reveal");
+      motionObserver.observe(el);
+    });
+  }
+}
+window.addEventListener("scroll",function(){
+  document.querySelector("header").classList.toggle("scrolled",window.scrollY>12);
+},{passive:true});
+
+
+function cats(){var s=["Semua"];PRODUCTS.forEach(function(p){if(s.indexOf(p.cat)<0)s.push(p.cat)});return s}
+function tools(){
+  $("tools").innerHTML=cats().map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("")+
+  '<select id="catSel" aria-label="Kategori">'+cats().map(function(c){return '<option value="'+c+'"'+(c===cat?' selected':'')+'>'+(c==="Semua"?"Semua kategori":c)+'</option>'}).join("")+'</select>'+
+  '<select id="sort" aria-label="Urutkan"><option value="baru">Terbaru</option><option value="murah">Termurah</option><option value="mahal">Termahal</option></select>';
+  $("sort").value=sort;
+}
+function grid(){
+  var l=PRODUCTS.filter(function(p){return cat==="Semua"||p.cat===cat});
+  if(sort==="murah")l.sort(function(a,b){return a.price-b.price});
+  if(sort==="mahal")l.sort(function(a,b){return b.price-a.price});
+  $("grid").innerHTML=l.map(function(p){
+    var inCart=cart.indexOf(p.id)>-1;
+    var bg=p.img?"background-image:url('"+p.img+"');":"";
+    return '<article class="card'+(p.sold?' sold':'')+'"><div class="img" style="--c:'+p.c+';'+bg+'">'+(p.img?'':p.cat)+'</div>'+
+    '<h3>'+p.name+'</h3><p class="meta">Ukuran '+p.size+' &middot; '+p.cond+'</p>'+
+    '<div class="row"><span class="price">'+rp(p.price)+'</span>'+
+    '<button class="add'+(inCart?' in':'')+'" data-id="'+p.id+'"'+(p.sold?' disabled':'')+'>'+(p.sold?'Terjual':inCart?'Di keranjang':'Tambah')+'</button></div></article>';
+  }).join("");
+  var cards=$("grid").querySelectorAll(".card");
+  cards.forEach(function(card,index){
+    card.classList.add("is-entering");
+    card.style.animationDelay=(Math.min(index,7)*65)+"ms";
+  });
+}
+function bag(){
+  var items=cart.map(function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]});
+  $("count").textContent=items.length;
+  $("count").classList.remove("bump");
+  void $("count").offsetWidth;
+  $("count").classList.add("bump");
+  $("items").innerHTML=items.length?items.map(function(p){
+    return '<div class="it"><div><strong>'+p.name+'</strong><div class="meta">Ukuran '+p.size+' &middot; '+rp(p.price)+'</div></div><button data-rm="'+p.id+'">Hapus</button></div>'
+  }).join(""):'<p class="empty">Keranjang masih kosong. Pilih barang dari koleksi dulu.</p>';
+  $("sub").textContent=rp(items.reduce(function(s,p){return s+p.price},0));
+  $("checkout").disabled=!items.length;
+}
+function toggle(open){$("drawer").classList.toggle("open",open);$("shade").classList.toggle("open",open)}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},1400)}
+
+$("tools").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cat=c;tools();grid()}});
+$("tools").addEventListener("change",function(e){if(e.target.id==="sort"){sort=e.target.value;grid()}if(e.target.id==="catSel"){cat=e.target.value;tools();grid()}});
+$("grid").addEventListener("click",function(e){
+  var id=+e.target.getAttribute("data-id");if(!id)return;
+  if(cart.indexOf(id)<0){cart.push(id);toast("Masuk keranjang")}else{toast("Sudah ada di keranjang")}
+  grid();bag();
+});
+$("items").addEventListener("click",function(e){
+  var id=+e.target.getAttribute("data-rm");if(!id)return;
+  cart=cart.filter(function(x){return x!==id});grid();bag();
+});
+$("openBag").onclick=function(){toggle(true)};
+$("closeBag").onclick=$("shade").onclick=function(){toggle(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")toggle(false)});
+$("checkout").onclick=function(){
+  var items=cart.map(function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]});
+  var total=items.reduce(function(s,p){return s+p.price},0);
+  var msg="Halo "+CONFIG.name+", saya mau pesan:\n"+items.map(function(p,i){return (i+1)+". "+p.name+" (ukuran "+p.size+") - "+rp(p.price)}).join("\n")+
+    "\n\nSubtotal: "+rp(total)+"\nMohon konfirmasi stok dan ongkir ya. Terima kasih!";
+  window.open(waBase+"?text="+encodeURIComponent(msg),"_blank");
+};
+["waTop","waLink","fab"].forEach(function(i){$(i).href=waBase+"?text="+encodeURIComponent("Halo "+CONFIG.name+", saya mau tanya soal koleksinya.")});
+$("igLink").href=CONFIG.ig;
+tools();grid();bag();setupMotion();
+</script>
+</body>
+</html>
